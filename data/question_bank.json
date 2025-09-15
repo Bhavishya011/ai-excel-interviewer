@@ -1,0 +1,92 @@
+[
+  {
+    "id": "EXL001",
+    "question": "You are working with a financial reporting workbook that consolidates monthly P&L data from 12 regional sheets into a master summary. The formulas use multiple INDIRECT and VLOOKUP references, and the file has grown to 80MB, taking several minutes to calculate. How would you redesign or optimize this workbook under time pressure (management expects faster turnaround before tomorrow’s report)?",
+    "category": "performance_optimization",
+    "difficulty": "expert",
+    "time_limit": 480,
+    "expected_elements": ["Replace INDIRECT with structured references or INDEX-MATCH", "Use Power Query or Power Pivot for consolidation", "Minimize volatile functions", "Convert lookups to helper columns or pre-aggregated tables", "Evaluate calculation mode"],
+    "expert_answer": "I would first identify the bottlenecks—INDIRECT and VLOOKUP are known performance killers. Replacing INDIRECT with INDEX-MATCH using structured ranges improves speed. For scalability, I'd use Power Query to consolidate all regional sheets into one structured table, then connect to a PivotTable or Power Pivot model for summaries. I would also replace volatile formulas with stable alternatives and, if time is short, use helper columns to simplify lookups. Finally, I'd ensure calculation mode is manual during work and full calculation only before saving."
+  },
+  {
+    "id": "EXL002",
+    "question": "An operations dashboard is pulling daily data dumps from a CSV into Excel. Users manually copy-paste the new data into the sheet every morning, often causing broken formulas and inconsistent ranges. You’re asked to propose a reliable solution that reduces human error and works within one day.",
+    "category": "process_optimization",
+    "difficulty": "intermediate",
+    "time_limit": 300,
+    "expected_elements": ["Use Power Query to connect directly to CSV", "Automate refresh process", "Use dynamic named ranges or Excel Tables", "Protect formulas from accidental overwrite"],
+    "expert_answer": "The most efficient approach is to use Power Query to directly connect to the CSV file. That way, data refresh is a one-click process, reducing errors. I’d load the data into an Excel Table, which auto-expands with new rows, and separate calculation areas to prevent overwrites. If needed, I’d lock formula cells and guide users with a refresh button. This solution is implementable within a day."
+  },
+  {
+    "id": "EXL003",
+    "question": "You receive a dataset of 200,000+ sales records in Excel. A colleague used nested IF formulas for commission tiers, but the workbook freezes when opened. Management wants the file usable within the next 2 hours. How would you handle this?",
+    "category": "problem_solving",
+    "difficulty": "advanced",
+    "time_limit": 360,
+    "expected_elements": ["Replace nested IFs with lookup tables", "Use VLOOKUP/XLOOKUP or INDEX-MATCH", "Leverage helper columns", "Consider Power Query or Power Pivot if possible"],
+    "expert_answer": "I’d remove the heavy nested IFs and create a small commission tier lookup table. Then, use either VLOOKUP with approximate match or XLOOKUP with binary search for efficiency. This drastically reduces calculation time. If needed, I could load the dataset into Power Pivot and perform the calculation there. For immediate use, I'd implement the lookup table approach first to deliver results in under 2 hours."
+  },
+  {
+    "id": "EXL004",
+    "question": "Your finance team needs a rolling 12-month cash flow analysis with dynamic month selection. The current model requires manual column hiding/unhiding each month. How would you build a more dynamic solution?",
+    "category": "advanced_architecture",
+    "difficulty": "advanced",
+    "time_limit": 420,
+    "expected_elements": ["Use OFFSET or INDEX with dynamic ranges", "Leverage dynamic arrays (FILTER, SEQUENCE)", "Use PivotTable with slicers", "Design flexible date-driven model"],
+    "expert_answer": "I’d replace the manual column management with a dynamic formula-driven approach. Using INDEX or OFFSET, I’d pull the last 12 months based on a selected month cell. In modern Excel, FILTER combined with SEQUENCE can directly return the 12-month slice. Alternatively, I could build a PivotTable with a date filter/slicer, allowing users to select any month and automatically generate the rolling 12-month cash flow. This removes manual steps and ensures scalability."
+  },
+  {
+    "id": "EXL005",
+    "question": "In a quarterly board pack, charts break every time new data is added because they are linked to static ranges. The deadline is in 2 hours. How would you quickly stabilize the reporting structure so charts update automatically?",
+    "category": "process_optimization",
+    "difficulty": "intermediate",
+    "time_limit": 240,
+    "expected_elements": ["Convert ranges to Excel Tables", "Use dynamic named ranges", "Link charts to structured references", "Automate data refresh"],
+    "expert_answer": "I’d convert the raw data into an Excel Table, which auto-expands as rows are added. Charts linked to Table ranges automatically update with new data. Alternatively, I could define dynamic named ranges using OFFSET or INDEX with COUNTA. Since time is short, using Tables is the fastest and most reliable fix. That ensures charts remain stable for future updates."
+  },
+  {
+    "id": "EXL006",
+    "question": "You’re asked to build an advanced variance analysis comparing Budget vs. Actuals across multiple cost centers. The CFO requests drill-down capability, but the file must remain under 20MB. How would you approach this requirement?",
+    "category": "advanced_architecture",
+    "difficulty": "expert",
+    "time_limit": 540,
+    "expected_elements": ["Power Pivot with relationships", "PivotTables with drill-down", "Efficient data modeling", "Avoid duplication of large datasets"],
+    "expert_answer": "The best approach is to load Actuals and Budget data into Power Pivot, relate them via Cost Center and Period dimensions, and build a PivotTable with calculated columns/measures (e.g., Variance, % Variance). PivotTables natively support drill-down, and storing data in the data model keeps the workbook size much smaller than storing formulas in worksheets. This balances functionality and size requirements."
+  },
+  {
+    "id": "EXL007",
+    "question": "An HR analytics workbook calculates employee tenure bands (e.g., <1 year, 1-3 years, 3-5 years, etc.) using complex formulas. The workbook is slow and difficult to maintain. How would you simplify and optimize this while keeping flexibility for changing bands?",
+    "category": "function_mastery",
+    "difficulty": "intermediate",
+    "time_limit": 300,
+    "expected_elements": ["Use lookup tables instead of complex formulas", "Apply FLOOR, CEILING, or INT functions", "Leverage Power Query conditional columns", "Keep bands easily editable"],
+    "expert_answer": "I’d move the tenure bands into a separate table with lower/upper bounds, then use a lookup function like XLOOKUP with conditions or approximate match to assign employees to bands. This makes it easy to change bands without rewriting formulas. For speed, I could also pre-calculate tenure using DATEDIF or YEARFRAC and then match against the table. If Power Query is allowed, I’d create conditional columns for categorization."
+  },
+  {
+    "id": "EXL008",
+    "question": "A retail client wants same-store sales growth calculated YoY. Their dataset has multiple stores with different open dates, and some stores closed mid-year. The formulas must exclude invalid comparisons while still being dynamic. How would you design this?",
+    "category": "problem_solving",
+    "difficulty": "advanced",
+    "time_limit": 420,
+    "expected_elements": ["Use conditions to exclude non-comparable stores", "FILTER by open/close dates", "Dynamic arrays or SUMIFS", "PivotTable with calculated fields"],
+    "expert_answer": "I’d add logic to only include stores open in both the current and prior year periods. Using SUMIFS, I’d apply conditions for OpenDate <= prior year and (CloseDate is blank or after current year). In modern Excel, I’d use FILTER to generate a dynamic list of valid stores and then calculate growth. For scalability, a PivotTable with a calculated measure excluding invalid stores would be cleaner."
+  },
+  {
+    "id": "EXL009",
+    "question": "You are auditing a complex forecasting model. Several #REF and #VALUE errors are appearing, but users only want to see clean outputs. The CFO asks for a temporary fix in 15 minutes for a meeting, and a long-term structural solution afterward. What’s your approach?",
+    "category": "problem_solving",
+    "difficulty": "intermediate",
+    "time_limit": 180,
+    "expected_elements": ["Short-term use IFERROR or IFNA", "Long-term fix broken references", "Improve error handling", "Trace precedents to debug formulas"],
+    "expert_answer": "For the immediate meeting, I’d wrap key formulas in IFERROR or IFNA to return blanks or zeros instead of errors. After the meeting, I’d trace precedents to find why references broke—likely deleted ranges or mismatched data types—and redesign the structure. Long-term, I’d use structured tables and named ranges to reduce breakage, and implement consistent error handling across the model."
+  },
+  {
+    "id": "EXL010",
+    "question": "Your analytics team wants to replace a 30-step manual monthly report process with something refreshable in under 5 minutes. Data comes from multiple Excel files and SQL extracts. How would you design a sustainable solution?",
+    "category": "process_optimization",
+    "difficulty": "expert",
+    "time_limit": 600,
+    "expected_elements": ["Power Query to consolidate files", "Direct SQL connections with parameters", "Automate refresh", "PivotTables or dashboards for reporting", "Consider VBA only if needed"],
+    "expert_answer": "I’d use Power Query to connect directly to both the SQL extracts and the folder of Excel files, combining them into a clean data model. Then I’d load into Power Pivot or PivotTables for reporting. Power Query can be refreshed with one click, reducing the manual effort. If needed, I’d add a VBA macro button to refresh all queries at once. This reduces the process to under 5 minutes, is scalable, and eliminates human error."
+  }
+]

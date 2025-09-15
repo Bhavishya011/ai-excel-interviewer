@@ -1,0 +1,59 @@
+[
+  {
+    "error_type": "#N/A",
+    "scenario": "Monthly payroll reconciliation: team member IDs in the report don't match HR master list and lookups fail.",
+    "problematic_formula": "=VLOOKUP(A2,HR_Master!A:C,3,FALSE)",
+    "root_cause": "Lookup value A2 is not exactly present in the lookup column (typo, trailing spaces, different data type), so VLOOKUP with exact-match returns #N/A.",
+    "debugging_steps": [
+      "Confirm the lookup value exists in the lookup column: use MATCH(A2,HR_Master!A:A,0).",
+      "Check for leading/trailing spaces: test with LEN(A2) vs LEN(TRIM(A2)).",
+      "Check data types: are numbers stored as text? Use ISTEXT/ISNUMBER.",
+      "Manually search the expected value in HR_Master to find near-matches or formatting issues."
+    ],
+    "solution": "Clean the data: use TRIM on both sides or add a helper column =TRIM(HR_Master!A2) and rebuild the lookup. Alternatively use XLOOKUP(A2,TRIM(HR_Master!A:A),HR_Master!C:C,\"Not Found\"). Wrap in IFNA to present a friendly message: =IFNA(VLOOKUP(TRIM(A2),HR_Master!A:C,3,FALSE),\"ID not found\").",
+    "best_practices": [
+      "Keep lookup keys clean (no extra spaces) and same data type.",
+      "Use Tables so ranges are consistent.",
+      "Prefer XLOOKUP or INDEX/MATCH for more control and better error handling.",
+      "Add validation or drop-downs for keys to reduce manual typing errors."
+    ]
+  },
+  {
+    "error_type": "#REF!",
+    "scenario": "Finance summary workbook references a column that was cut and pasted elsewhere; many formulas break.",
+    "problematic_formula": "=VLOOKUP(B3,Data!A:D,5,FALSE)",
+    "root_cause": "Column index (5) exceeds the width of the provided table_array A:D (which is 4 columns); or the referenced range/worksheet was deleted/moved causing a broken reference.",
+    "debugging_steps": [
+      "Check the referenced range/table to ensure it contains the expected number of columns.",
+      "Use Evaluate Formula to see which part returns #REF.",
+      "Inspect whether the sheet was renamed or deleted.",
+      "Search for other formulas referencing the same range to assess scope of damage."
+    ],
+    "solution": "Fix the column index to a valid number inside range: =VLOOKUP(B3,Data!A:E,5,FALSE) if E exists. Better: use INDEX/MATCH: =INDEX(Data!E:E, MATCH(B3, Data!A:A, 0)) which is resilient to column reordering. Use sheet and structured table references rather than hard-coded ranges where possible.",
+    "best_practices": [
+      "Use named ranges or Excel Tables instead of hard-coded column indices.",
+      "Avoid cut/pasting entire columns; prefer insert or move to keep references intact.",
+      "Use INDEX/MATCH or XLOOKUP to avoid index-number errors.",
+      "Keep a change log when restructuring sheets."
+    ]
+  },
+  {
+    "error_type": "Incorrect value (wrong match)",
+    "scenario": "Sales report returns incorrect product descriptions because lookup returned the nearest but wrong item.",
+    "problematic_formula": "=VLOOKUP(D2,Products!A:C)",
+    "root_cause": "Fourth argument (range_lookup) omitted or set to TRUE, causing approximate match. If lookup_column is not sorted, VLOOKUP returns the closest match which can be wrong.",
+    "debugging_steps": [
+      "Check the formula — is the last argument missing or TRUE?",
+      "Test MATCH(D2,Products!A:A,0) to see if exact match exists.",
+      "Inspect the lookup column's sort order.",
+      "Try running VLOOKUP with FALSE to force exact match and observe result."
+    ],
+    "solution": "Force exact match: =VLOOKUP(D2,Products!A:C,2,FALSE). Or use XLOOKUP(D2,Products!A:A,Products!B:B,\"Not Found\",0) for clearer semantics.",
+    "best_practices": [
+      "Always use exact-match (FALSE/0) unless you intentionally want approximate matches and data is sorted.",
+      "Prefer XLOOKUP which defaults to exact match and has clearer parameters.",
+      "Keep lookup columns unique and validated.",
+      "Document assumptions in the model (e.g., when approximate matches are intended)."
+    ]
+  }
+]

@@ -1,0 +1,722 @@
+[
+  {
+    "prompt": "Question: How would you calculate the running total of sales by date in Excel? Candidate Answer: I would use =SUM($B$2:B2) assuming sales start in B2 and drag the formula down.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 98,
+        "problem_solving": 95,
+        "best_practices": 92,
+        "communication": 95,
+        "overall": 95
+      },
+      "feedback": "Excellent solution with correct use of absolute and relative references. Clear and efficient approach for most scenarios.",
+      "suggestions": ["Mention using Excel Tables for dynamic ranges.", "Consider using SUMIFS with date for robustness if data not sorted.", "Explain performance considerations with large datasets."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How would you debug a #VALUE! error in a complex nested formula? Candidate Answer: I would use the Evaluate Formula feature under the Formulas tab to step through each part of the formula and identify where the error occurs. I'd also check data types with ISNUMBER and ISTEXT functions, and wrap problematic sections in IFERROR to isolate the issue.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 96,
+        "problem_solving": 98,
+        "best_practices": 94,
+        "communication": 92,
+        "overall": 95
+      },
+      "feedback": "Outstanding systematic approach to debugging. Shows deep understanding of Excel's debugging tools and error handling.",
+      "suggestions": ["Mention using F9 to evaluate formula parts in edit mode.", "Consider creating helper columns for complex formulas.", "Add checking for hidden characters with CLEAN and TRIM functions."],
+      "level": "expert"
+    }
+  },
+  {
+    "prompt": "Question: How do you create a dynamic chart that automatically updates when new data is added? Candidate Answer: Convert the data range to an Excel Table first, then create the chart from the Table. The chart will automatically expand as new rows are added to the Table.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 94,
+        "problem_solving": 92,
+        "best_practices": 96,
+        "communication": 90,
+        "overall": 93
+      },
+      "feedback": "Excellent solution using Tables for dynamic ranges. This is the most reliable and user-friendly approach for most scenarios.",
+      "suggestions": ["Mention alternative using OFFSET and COUNTA for legacy Excel versions.", "Consider using dynamic arrays like UNIQUE or FILTER for more complex scenarios.", "Explain how to handle multiple data series in dynamic charts."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: Explain how Power Query differs from regular Excel formulas for data transformation. Candidate Answer: Power Query is a separate ETL tool that loads and transforms data before bringing it into Excel. Unlike formulas, it doesn't recalculate with every change, can handle much larger datasets, and creates reproducible transformation steps. It's better for data cleaning, merging tables, and complex transformations.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 97,
+        "problem_solving": 95,
+        "best_practices": 98,
+        "communication": 96,
+        "overall": 97
+      },
+      "feedback": "Exceptional understanding of Power Query's role and advantages. Correctly identifies key differences and use cases.",
+      "suggestions": ["Mention M language for custom transformations.", "Explain refresh capabilities and data source connections.", "Compare performance with traditional VLOOKUP/INDEX-MATCH approaches."],
+      "level": "expert"
+    }
+  },
+  {
+    "prompt": "Question: How would you optimize a workbook with 100,000+ rows that's running slowly? Candidate Answer: First, I'd replace VLOOKUP with INDEX/MATCH or XLOOKUP for better performance. I'd also eliminate volatile functions like INDIRECT and OFFSET, use Power Query for heavy data processing, and consider moving to Power Pivot for large datasets. Converting ranges to Tables and reducing conditional formatting rules would also help.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 95,
+        "problem_solving": 96,
+        "best_practices": 98,
+        "communication": 94,
+        "overall": 96
+      },
+      "feedback": "Comprehensive optimization strategy covering all major performance bottlenecks. Shows expert-level understanding of Excel's architecture.",
+      "suggestions": ["Mention setting calculation to manual during heavy operations.", "Consider data model relationships instead of lookup formulas.", "Explain memory management and 64-bit Excel benefits."],
+      "level": "expert"
+    }
+  },
+  {
+    "prompt": "Question: How do you handle circular references in financial models? Candidate Answer: Enable iterative calculation in File > Options > Formulas, set maximum iterations to 100 and maximum change to 0.001. Document the circular logic clearly and ensure convergence. For complex models, consider restructuring to avoid circularity or use Goal Seek/Solver instead.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 92,
+        "problem_solving": 94,
+        "best_practices": 90,
+        "communication": 88,
+        "overall": 91
+      },
+      "feedback": "Solid technical approach with good understanding of iterative calculation settings. Shows awareness of both solutions and alternatives.",
+      "suggestions": ["Explain risks of iterative calculation in shared workbooks.", "Mention specific financial modeling scenarios where circularity is acceptable.", "Consider using helper cells to break circular chains."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How would you create a data validation rule that prevents duplicate entries? Candidate Answer: In Data Validation, select Custom and use formula =COUNTIF($A$1:$A$1000,A1)=1. This counts occurrences of the current cell value in the range and only allows entry if count equals 1.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 88,
+        "problem_solving": 85,
+        "best_practices": 82,
+        "communication": 90,
+        "overall": 86
+      },
+      "feedback": "Good solution with correct COUNTIF logic. However, the approach has limitations with large ranges and doesn't prevent duplicates effectively during data entry.",
+      "suggestions": ["Use Table references instead of fixed ranges for better maintenance.", "Consider combining with conditional formatting to highlight duplicates.", "Explain limitations when copying/pasting multiple cells."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How do you merge two tables with common columns using Power Query? Candidate Answer: In Power Query, use the Merge Queries feature. Select both tables, choose the common columns as join keys, select the join type (Inner, Left Outer, etc.), then expand the columns you need from the second table.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 92,
+        "problem_solving": 88,
+        "best_practices": 90,
+        "communication": 85,
+        "overall": 89
+      },
+      "feedback": "Correct methodology for Power Query merges. Shows understanding of join types and the expand operation.",
+      "suggestions": ["Mention data type matching requirements for join keys.", "Explain fuzzy matching options for approximate joins.", "Consider performance implications with large datasets."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: What's the difference between VLOOKUP and XLOOKUP? Candidate Answer: XLOOKUP is newer and more flexible. It can lookup left or right, has better error handling with default values, supports multiple criteria, and has reverse search. VLOOKUP only searches left-to-right and breaks if columns are reordered.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 94,
+        "problem_solving": 90,
+        "best_practices": 88,
+        "communication": 92,
+        "overall": 91
+      },
+      "feedback": "Excellent comparison highlighting key functional differences. Shows good understanding of both functions' capabilities and limitations.",
+      "suggestions": ["Mention exact vs approximate match defaults.", "Explain XLOOKUP's array formula capabilities.", "Compare performance differences between the two functions."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How would you build a rolling 12-month average in Excel? Candidate Answer: Use =AVERAGE(OFFSET(B2,-11,0,12,1)) where B2 is the current month. The OFFSET function goes back 11 months and includes the current month for a 12-month window.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 90,
+        "problem_solving": 88,
+        "best_practices": 75,
+        "communication": 85,
+        "overall": 85
+      },
+      "feedback": "Technically correct solution using OFFSET. However, OFFSET is volatile and can impact performance. The approach works but isn't optimal for large datasets.",
+      "suggestions": ["Use AVERAGEIF with date criteria for non-volatile solution.", "Consider Power Query for rolling calculations on large datasets.", "Mention error handling for rows with insufficient history."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you unpivot data from wide format to long format in Excel? Candidate Answer: Use Power Query's Unpivot Columns feature. Select the columns you want to keep as identifiers, then right-click the remaining columns and choose 'Unpivot Columns'. This transforms the column headers into values in a new column.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 95,
+        "problem_solving": 92,
+        "best_practices": 94,
+        "communication": 88,
+        "overall": 92
+      },
+      "feedback": "Perfect solution using Power Query's built-in unpivot functionality. This is the most efficient and reliable method for reshaping data.",
+      "suggestions": ["Mention 'Unpivot Other Columns' as an alternative approach.", "Explain how to handle mixed data types in unpivoted columns.", "Consider using custom transformations for complex unpivot scenarios."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How would you calculate compound annual growth rate (CAGR) in Excel? Candidate Answer: Use the formula =(Ending Value/Beginning Value)^(1/Number of Years)-1. For example, if starting value is in A1, ending value in A10, and years in A11, the formula would be =(A10/A1)^(1/A11)-1.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 96,
+        "problem_solving": 94,
+        "best_practices": 90,
+        "communication": 92,
+        "overall": 93
+      },
+      "feedback": "Mathematically correct CAGR formula with clear explanation and practical example. Shows good understanding of the financial concept.",
+      "suggestions": ["Add error handling for negative or zero starting values.", "Mention alternative using POWER function for clarity.", "Consider using RATE function for more complex scenarios with irregular periods."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How do you create a histogram in Excel? Candidate Answer: Use the Data Analysis Toolpak and select Histogram, or insert a chart and change it to histogram type. You need to define bin ranges for the data grouping.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 78,
+        "problem_solving": 75,
+        "best_practices": 70,
+        "communication": 72,
+        "overall": 74
+      },
+      "feedback": "Basic understanding of histogram creation methods but lacks detail about modern Excel capabilities and best practices for bin selection.",
+      "suggestions": ["Mention built-in Histogram chart type in Excel 2016+.", "Explain automatic bin calculation vs manual bin ranges.", "Consider using FREQUENCY function for custom histogram calculations."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you protect sensitive formulas while allowing data input? Candidate Answer: Lock the formula cells, unlock the input cells, then protect the worksheet. Use Format Cells > Protection to set lock/unlock status, then Review > Protect Sheet with a password.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 85,
+        "problem_solving": 82,
+        "best_practices": 88,
+        "communication": 80,
+        "overall": 84
+      },
+      "feedback": "Correct approach to worksheet protection with proper understanding of lock/unlock mechanics. Good security awareness.",
+      "suggestions": ["Mention hiding formulas completely using 'Hidden' protection option.", "Explain different protection permissions for various user groups.", "Consider using data validation to further restrict input ranges."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: What's the best way to handle errors in lookup formulas? Candidate Answer: Wrap the lookup in IFERROR function like =IFERROR(VLOOKUP(A2,Data!A:C,3,FALSE),\"Not Found\"). This prevents error display and provides meaningful messages to users.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 88,
+        "problem_solving": 85,
+        "best_practices": 90,
+        "communication": 86,
+        "overall": 87
+      },
+      "feedback": "Good practical solution using IFERROR for user-friendly error handling. Shows understanding of defensive formula design.",
+      "suggestions": ["Consider using IFNA specifically for lookup errors.", "Mention logging or tracking errors for data quality monitoring.", "Explain different error types and specific handling strategies."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you create a dynamic named range in Excel? Candidate Answer: Use OFFSET with COUNTA in the Name Manager. For example, =OFFSET(Sheet1!$A$1,0,0,COUNTA(Sheet1!$A:$A),1) creates a range that expands as data is added to column A.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 92,
+        "problem_solving": 88,
+        "best_practices": 75,
+        "communication": 85,
+        "overall": 85
+      },
+      "feedback": "Technically correct traditional approach using OFFSET. However, this method is volatile and can impact performance compared to using Excel Tables.",
+      "suggestions": ["Recommend Excel Tables as the modern preferred method.", "Explain performance implications of volatile functions.", "Consider using INDIRECT with structured references for some scenarios."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you find the second highest value in a dataset? Candidate Answer: Use the LARGE function: =LARGE(A1:A100,2). This returns the second largest value in the range A1:A100.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 95,
+        "problem_solving": 90,
+        "best_practices": 88,
+        "communication": 92,
+        "overall": 91
+      },
+      "feedback": "Perfect use of LARGE function for nth largest value. Clean, efficient solution that's easy to understand and modify.",
+      "suggestions": ["Mention handling ties with RANK or DENSE_RANK functions.", "Consider using UNIQUE function first if duplicates should be excluded.", "Add error handling for ranges with fewer than 2 unique values."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you transpose data in Excel? Candidate Answer: Copy the data, then use Paste Special > Transpose. This converts rows to columns and vice versa.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 75,
+        "problem_solving": 70,
+        "best_practices": 65,
+        "communication": 78,
+        "overall": 72
+      },
+      "feedback": "Basic correct method but limited scope. Paste Special transpose creates static copies, which may not be ideal for dynamic data.",
+      "suggestions": ["Mention TRANSPOSE function for dynamic transposition.", "Explain limitations of paste special method with formulas.", "Consider Power Query transpose for larger datasets with ongoing updates."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you calculate the number of working days between two dates? Candidate Answer: Use the NETWORKDAYS function: =NETWORKDAYS(start_date, end_date, holidays). The third parameter is optional for specifying holiday dates to exclude.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 94,
+        "problem_solving": 90,
+        "best_practices": 92,
+        "communication": 88,
+        "overall": 91
+      },
+      "feedback": "Excellent use of NETWORKDAYS function with proper understanding of the holiday parameter. This is the standard professional approach.",
+      "suggestions": ["Mention NETWORKDAYS.INTL for custom weekend definitions.", "Explain how to create a holiday reference table.", "Consider regional differences in weekend days and holidays."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you create a lookup that returns multiple matches? Candidate Answer: In Excel 365, use FILTER function: =FILTER(return_range, criteria_range=criteria). For older Excel, use array formulas with IF and SMALL functions, but it's more complex.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 90,
+        "problem_solving": 88,
+        "best_practices": 92,
+        "communication": 85,
+        "overall": 89
+      },
+      "feedback": "Good modern solution using FILTER with awareness of version differences. Shows understanding of dynamic arrays vs legacy approaches.",
+      "suggestions": ["Provide the legacy array formula example for completeness.", "Mention using Power Query for complex multi-match scenarios.", "Explain handling of no matches with FILTER function."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: What's the difference between absolute and relative references? Candidate Answer: Relative references like A1 change when copied to other cells, while absolute references like $A$1 stay fixed. Mixed references like $A1 or A$1 fix either the column or row.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 92,
+        "problem_solving": 85,
+        "best_practices": 88,
+        "communication": 90,
+        "overall": 89
+      },
+      "feedback": "Clear and accurate explanation of reference types with good examples. Demonstrates solid fundamental understanding.",
+      "suggestions": ["Provide practical examples of when to use each type.", "Mention F4 key shortcut for cycling through reference types.", "Explain structured references in Tables as an alternative approach."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you concatenate text from multiple cells with a delimiter? Candidate Answer: Use TEXTJOIN function: =TEXTJOIN(\",\", TRUE, A1:A10). The TRUE parameter ignores empty cells, and comma is the delimiter.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 96,
+        "problem_solving": 92,
+        "best_practices": 94,
+        "communication": 90,
+        "overall": 93
+      },
+      "feedback": "Excellent modern solution using TEXTJOIN with proper parameter understanding. This is the most efficient method for text concatenation.",
+      "suggestions": ["Mention CONCATENATE or & operator for older Excel versions.", "Explain performance benefits over multiple concatenation operations.", "Consider Power Query for very large text concatenation tasks."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you remove leading and trailing spaces from text data? Candidate Answer: Use the TRIM function: =TRIM(A1). This removes extra spaces but keeps single spaces between words.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 88,
+        "problem_solving": 82,
+        "best_practices": 85,
+        "communication": 86,
+        "overall": 85
+      },
+      "feedback": "Correct use of TRIM function with accurate description of its behavior. Good fundamental understanding of text cleaning.",
+      "suggestions": ["Mention CLEAN function for removing non-printing characters.", "Consider Power Query for batch text cleaning operations.", "Explain combining TRIM with other text functions for comprehensive cleaning."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you create a summary table from raw transaction data? Candidate Answer: I'd use a PivotTable. Select the data, insert PivotTable, drag fields to appropriate areas (rows, columns, values), and set up the aggregation functions like SUM or COUNT as needed.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 85,
+        "problem_solving": 88,
+        "best_practices": 82,
+        "communication": 80,
+        "overall": 84
+      },
+      "feedback": "Standard correct approach using PivotTables. Shows understanding of the basic mechanics and field placement.",
+      "suggestions": ["Mention converting data to Table first for dynamic range.", "Consider Power Query for data cleaning before PivotTable creation.", "Explain calculated fields and measures for advanced analysis."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: What's the best way to compare two lists for differences? Candidate Answer: Use VLOOKUP or XLOOKUP with ISNA to identify items in one list but not the other. Conditional formatting can highlight the differences visually.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 78,
+        "problem_solving": 75,
+        "best_practices": 70,
+        "communication": 72,
+        "overall": 74
+      },
+      "feedback": "Basic approach that works but is somewhat manual and doesn't scale well. Missing more efficient modern methods.",
+      "suggestions": ["Use Power Query's merge feature for comprehensive comparison.", "Consider UNIQUE and FILTER functions for dynamic difference detection.", "Explore specialized comparison tools or add-ins for complex scenarios."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you calculate a weighted average in Excel? Candidate Answer: Use SUMPRODUCT to multiply values by weights, then divide by sum of weights: =SUMPRODUCT(values,weights)/SUM(weights).",
+    "response": {
+      "scores": {
+        "technical_accuracy": 94,
+        "problem_solving": 90,
+        "best_practices": 88,
+        "communication": 92,
+        "overall": 91
+      },
+      "feedback": "Perfect formula structure for weighted averages using SUMPRODUCT. Clean and mathematically correct approach.",
+      "suggestions": ["Add error handling for zero or negative weights.", "Mention AVERAGE function limitations with weights.", "Consider Power Query for complex weighted calculations across multiple datasets."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you split full names into first and last names? Candidate Answer: Use LEFT and RIGHT functions with FIND. For first name: =LEFT(A1,FIND(\" \",A1)-1). For last name: =RIGHT(A1,LEN(A1)-FIND(\" \",A1)).",
+    "response": {
+      "scores": {
+        "technical_accuracy": 82,
+        "problem_solving": 78,
+        "best_practices": 70,
+        "communication": 80,
+        "overall": 78
+      },
+      "feedback": "Functional solution for simple two-part names but doesn't handle middle names, multiple spaces, or names without spaces properly.",
+      "suggestions": ["Use TEXTSPLIT function in Excel 365 for more robust splitting.", "Add error handling for names without spaces.", "Consider Power Query Text.Split for complex name parsing scenarios."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you create a dropdown list that depends on another dropdown selection? Candidate Answer: Use INDIRECT function in data validation. Create named ranges for each category, then use =INDIRECT(A1) where A1 contains the first dropdown selection.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 85,
+        "problem_solving": 82,
+        "best_practices": 75,
+        "communication": 78,
+        "overall": 80
+      },
+      "feedback": "Traditional approach that works but uses volatile INDIRECT function. Shows understanding of dependent dropdown concept.",
+      "suggestions": ["Use Excel Tables and structured references for better performance.", "Consider UNIQUE and FILTER functions for dynamic dependent lists.", "Mention Power Query for complex multi-level dependencies."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you find duplicates in a column? Candidate Answer: Use conditional formatting with formula =COUNTIF($A:$A,A1)>1 to highlight duplicates, or use COUNTIF in a helper column to count occurrences.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 88,
+        "problem_solving": 85,
+        "best_practices": 80,
+        "communication": 82,
+        "overall": 84
+      },
+      "feedback": "Solid approach using COUNTIF with good understanding of both highlighting and counting methods. Practical and widely applicable.",
+      "suggestions": ["Consider UNIQUE function to extract list of duplicates only.", "Use Power Query Remove Duplicates for large datasets.", "Mention advanced duplicate detection across multiple columns."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you handle dates that are stored as text? Candidate Answer: Use DATEVALUE function to convert text to date, or Text to Columns with date format. Sometimes VALUE function works if it's just formatting issue.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 75,
+        "problem_solving": 70,
+        "best_practices": 68,
+        "communication": 72,
+        "overall": 71
+      },
+      "feedback": "Basic understanding of date conversion but lacks systematic approach and awareness of common issues like locale differences.",
+      "suggestions": ["Use Power Query for robust date parsing with locale specification.", "Mention DATE function for rebuilding dates from parts.", "Explain regional settings impact on date interpretation."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you create a ranking system in Excel? Candidate Answer: Use the RANK function: =RANK(value, array, order). Set order to 0 for descending (highest value gets rank 1) or 1 for ascending.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 90,
+        "problem_solving": 85,
+        "best_practices": 82,
+        "communication": 88,
+        "overall": 86
+      },
+      "feedback": "Correct use of RANK function with proper parameter understanding. Good basic ranking solution.",
+      "suggestions": ["Mention RANK.EQ vs RANK.AVG for handling ties.", "Consider DENSE_RANK equivalent using helper columns.", "Explain performance considerations with large datasets."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you calculate the age from a birth date? Candidate Answer: Use =DATEDIF(birth_date, TODAY(), \"Y\") to get age in complete years. DATEDIF calculates the difference between dates in specified units.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 92,
+        "problem_solving": 88,
+        "best_practices": 85,
+        "communication": 90,
+        "overall": 89
+      },
+      "feedback": "Excellent use of DATEDIF function for precise age calculation. This is the most accurate method for age determination.",
+      "suggestions": ["Mention that DATEDIF is undocumented but widely used.", "Consider adding months and days for more precise age: DATEDIF for \"YM\" and \"MD\".", "Add error handling for future birth dates."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you extract numbers from a text string? Candidate Answer: I'd use a combination of text functions like MID, ISNUMBER, and VALUE. Maybe loop through each character to find digits.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 45,
+        "problem_solving": 50,
+        "best_practices": 40,
+        "communication": 55,
+        "overall": 48
+      },
+      "feedback": "Shows awareness of relevant functions but lacks a concrete solution. The approach is vague and would be complex to implement.",
+      "suggestions": ["Learn REGEX functions if available in Excel 365.", "Use Power Query for robust text parsing with pattern matching.", "Consider array formulas with ISNUMBER and VALUE for systematic extraction."],
+      "level": "beginner"
+    }
+  },
+  {
+    "prompt": "Question: How do you create a formula that works with varying table sizes? Candidate Answer: Just make the range really big like A1:Z1000 so it covers everything you might need.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 25,
+        "problem_solving": 20,
+        "best_practices": 15,
+        "communication": 30,
+        "overall": 23
+      },
+      "feedback": "Poor approach that creates performance issues and doesn't solve the core problem. Shows lack of understanding of dynamic range concepts.",
+      "suggestions": ["Learn about Excel Tables for truly dynamic ranges.", "Use OFFSET and COUNTA functions for dynamic named ranges.", "Explore structured references and dynamic array formulas."],
+      "level": "beginner"
+    }
+  },
+  {
+    "prompt": "Question: How would you handle #N/A errors in lookup formulas? Candidate Answer: I would just ignore them or maybe hide the column so users don't see the errors.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 15,
+        "problem_solving": 20,
+        "best_practices": 10,
+        "communication": 25,
+        "overall": 18
+      },
+      "feedback": "Very poor approach that hides problems rather than solving them. Shows fundamental misunderstanding of error handling principles.",
+      "suggestions": ["Learn IFERROR and IFNA functions for proper error handling.", "Understand that errors indicate data quality issues that need investigation.", "Use conditional formatting to identify and track lookup failures."],
+      "level": "beginner"
+    }
+  },
+  {
+    "prompt": "Question: What's the difference between COUNT and COUNTA functions? Candidate Answer: COUNT counts numbers and COUNTA counts all non-empty cells including text. COUNT ignores text values.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 95,
+        "problem_solving": 88,
+        "best_practices": 90,
+        "communication": 92,
+        "overall": 91
+      },
+      "feedback": "Perfect understanding of the distinction between COUNT and COUNTA. Clear and accurate explanation.",
+      "suggestions": ["Mention COUNTBLANK for counting empty cells.", "Explain COUNTIF and COUNTIFS for conditional counting.", "Consider performance implications with large ranges."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you remove duplicates from a dataset? Candidate Answer: Select the data and click Remove Duplicates in the Data tab. Choose which columns to check for duplicates.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 80,
+        "problem_solving": 75,
+        "best_practices": 70,
+        "communication": 78,
+        "overall": 76
+      },
+      "feedback": "Basic correct approach but doesn't consider data backup, retaining first/last occurrence, or using formulas for more control.",
+      "suggestions": ["Always create a backup before removing duplicates.", "Consider using UNIQUE function for non-destructive duplicate removal.", "Learn Power Query for more sophisticated deduplication with custom logic."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you calculate running totals in a large dataset efficiently? Candidate Answer: I'd create a helper column with SUM formulas that reference expanding ranges, like =SUM($B$2:B2) and copy down.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 85,
+        "problem_solving": 80,
+        "best_practices": 75,
+        "communication": 82,
+        "overall": 81
+      },
+      "feedback": "Standard approach that works well for most scenarios. Shows understanding of mixed references for expanding ranges.",
+      "suggestions": ["Consider Power Query for running totals on very large datasets.", "Mention potential performance issues with thousands of expanding SUM formulas.", "Explore SCAN function in Excel 365 for more elegant running calculations."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How do you create a formula to find the last non-empty cell in a column? Candidate Answer: Use INDEX with COUNTA: =INDEX(A:A,COUNTA(A:A)). This finds the last cell with data in column A.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 88,
+        "problem_solving": 85,
+        "best_practices": 80,
+        "communication": 86,
+        "overall": 85
+      },
+      "feedback": "Good solution that works when data is contiguous from top. However, doesn't handle gaps in data properly.",
+      "suggestions": ["Use LOOKUP with large number for true last non-empty: =LOOKUP(2,1/(A:A<>\"\"),A:A).", "Consider FILTER function for more complex last value scenarios.", "Add error handling for completely empty columns."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you create a dashboard that updates automatically when source data changes? Candidate Answer: Connect charts and tables to Excel Tables or named ranges that expand automatically. Use PivotTables and PivotCharts that refresh when data updates. Set up automatic calculation and refresh.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 88,
+        "problem_solving": 90,
+        "best_practices": 92,
+        "communication": 85,
+        "overall": 89
+      },
+      "feedback": "Solid understanding of dynamic dashboard principles using Tables and PivotTables. Good grasp of automatic update concepts.",
+      "suggestions": ["Mention Power Query for automatic data refresh from external sources.", "Consider using slicers and timelines for interactive filtering.", "Explain VBA automation possibilities for complex refresh scenarios."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: What's the best approach for financial modeling in Excel? Candidate Answer: Use clear structure with separate assumption, calculation, and output sections. Document all assumptions, use consistent formatting, avoid hardcoded numbers in formulas, and build in sensitivity analysis.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 92,
+        "problem_solving": 94,
+        "best_practices": 96,
+        "communication": 90,
+        "overall": 93
+      },
+      "feedback": "Excellent understanding of financial modeling best practices. Shows professional-level awareness of model structure and documentation.",
+      "suggestions": ["Mention scenario analysis and Monte Carlo simulation capabilities.", "Consider using data validation for assumption inputs.", "Explain version control and audit trail importance."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How do you optimize Excel performance for large datasets? Candidate Answer: Avoid volatile functions, use manual calculation, minimize conditional formatting, use Tables instead of ranges, consider Power Query for data processing, and use 64-bit Excel for memory advantages.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 96,
+        "problem_solving": 95,
+        "best_practices": 98,
+        "communication": 92,
+        "overall": 95
+      },
+      "feedback": "Comprehensive performance optimization strategy covering all major areas. Demonstrates expert-level understanding of Excel architecture.",
+      "suggestions": ["Mention specific volatile functions to avoid (INDIRECT, OFFSET, NOW).", "Explain when to consider Power Pivot vs standard Excel.", "Discuss hardware considerations for optimal Excel performance."],
+      "level": "expert"
+    }
+  },
+  {
+    "prompt": "Question: How would you build a data validation system for user inputs? Candidate Answer: Create comprehensive data validation rules using built-in criteria (whole numbers, dates, lists) and custom formulas. Add input messages and error alerts. Use conditional formatting for visual feedback and create lookup tables for list validation.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 90,
+        "problem_solving": 92,
+        "best_practices": 94,
+        "communication": 88,
+        "overall": 91
+      },
+      "feedback": "Strong systematic approach to data validation with good understanding of multiple validation layers and user experience.",
+      "suggestions": ["Mention using VBA for complex validation scenarios.", "Consider Power Query data profiling for validation rule discovery.", "Explain creating audit trails for validation failures."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How do you handle version control in collaborative Excel environments? Candidate Answer: Use SharePoint or OneDrive for file sharing with version history. Implement clear naming conventions, create change logs, use track changes feature, and consider separate development/production copies.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 85,
+        "problem_solving": 88,
+        "best_practices": 90,
+        "communication": 86,
+        "overall": 87
+      },
+      "feedback": "Good understanding of collaborative challenges and practical solutions. Shows awareness of both technical and process aspects.",
+      "suggestions": ["Mention Git integration possibilities for advanced version control.", "Consider using Power Query for centralized data sources.", "Explain workbook sharing limitations and alternatives."],
+      "level": "advanced"
+    }
+  },
+  {
+    "prompt": "Question: How would you create an automated report that updates daily with new data? Candidate Answer: I would manually copy and paste new data every day and update the charts.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 20,
+        "problem_solving": 15,
+        "best_practices": 10,
+        "communication": 30,
+        "overall": 19
+      },
+      "feedback": "Manual approach completely misses the automation requirement. Shows lack of understanding of Excel's data connection and refresh capabilities.",
+      "suggestions": ["Learn Power Query for automated data refresh from files or databases.", "Use Excel Tables for dynamic ranges that expand automatically.", "Explore VBA or Power Automate for scheduled report generation."],
+      "level": "beginner"
+    }
+  },
+  {
+    "prompt": "Question: How do you handle multiple criteria lookups? Candidate Answer: I'd concatenate the criteria into a helper column and use VLOOKUP on that combined key.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 75,
+        "problem_solving": 70,
+        "best_practices": 60,
+        "communication": 72,
+        "overall": 69
+      },
+      "feedback": "Workable traditional approach but not elegant or efficient. Shows basic understanding but misses modern solutions.",
+      "suggestions": ["Use XLOOKUP with multiple criteria arrays in Excel 365.", "Consider INDEX with MATCH using array formulas for multiple criteria.", "Explore FILTER function for dynamic multi-criteria lookups."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: What's wrong with using VLOOKUP on large datasets? Candidate Answer: VLOOKUP is slow because it searches from left to right only and recalculates every time. INDEX/MATCH is better because it's more flexible and faster.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 82,
+        "problem_solving": 78,
+        "best_practices": 85,
+        "communication": 80,
+        "overall": 81
+      },
+      "feedback": "Good awareness of VLOOKUP limitations and INDEX/MATCH benefits. Understands performance implications and directional search constraints.",
+      "suggestions": ["Mention exact match vs approximate match impact on performance.", "Explain how unsorted data affects VLOOKUP performance.", "Consider Power Query for large dataset lookups and transformations."],
+      "level": "intermediate"
+    }
+  },
+  {
+    "prompt": "Question: How would you create a Monte Carlo simulation in Excel? Candidate Answer: Use RAND() function to generate random numbers, create scenarios with different inputs using random values, run multiple iterations with F9, and analyze the distribution of outputs using statistical functions.",
+    "response": {
+      "scores": {
+        "technical_accuracy": 85,
+        "problem_solving": 88,
+        "best_practices": 82,
+        "communication": 84,
+        "overall": 85
+      },
+      "feedback": "Solid understanding of Monte Carlo simulation concepts and Excel implementation. Shows good grasp of random number generation and iteration.",
+      "suggestions": ["Mention using VBA for automated iterations instead of manual F9.", "Consider using NORMINV or other distribution functions for realistic scenarios.", "Explain data table method for efficient scenario analysis."],
+      "level": "advanced"
+    }
+  }
+]

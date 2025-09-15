@@ -1,0 +1,7 @@
+{
+  "model_type": "fine_tuned_excel_interviewer",
+  "base_model": "microsoft/DialoGPT-small",
+  "fine_tuned_date": "2025-09-15T15:31:47.290441",
+  "training_data": "data/fine_tuning_data.json",
+  "description": "Mock fine-tuned model for Excel interview evaluation"
+}
