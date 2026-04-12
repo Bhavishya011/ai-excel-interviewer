@@ -172,7 +172,7 @@ def generate_response(prompt):
 - **Industry Perspective**: Real-world applicability evaluation
 - **Improvement Recommendations**: Actionable development suggestions
 
-## 📈 **Performance Metrics**
+##  **Performance Metrics**
 
 ### **Scoring System**
 - **0-49**: Needs significant improvement
@@ -187,7 +187,7 @@ def generate_response(prompt):
 - **Technical Depth**: Complexity and accuracy of solutions
 - **Best Practices**: Modern Excel methodology adoption
 
-## 🔒 **Security & Privacy**
+##  **Security & Privacy**
 
 ### **API Key Management**
 - ✅ Environment variables for production
