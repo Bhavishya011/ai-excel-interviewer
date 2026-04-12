@@ -130,18 +130,18 @@ USE_DOUBLE_QUANT = True             # Double quantization for memory
 
 ```
 excel-interviewer/
-├── 📄 app.py                          # Main Streamlit application
-├── 🤖 model.py                        # Dual model management system
-├── 📊 evaluation.py                   # Question loading and evaluation logic
-├── 🧠 adaptive_interviewer.py         # Intelligent interviewer personality
-├── ⚙️  config.py                      # Configuration settings
-├── 📋 requirements.txt                # Python dependencies
-├── 📖 README.md                       # This file
-├── 🚫 .gitignore                      # Git ignore rules
-├── 📂 data/
-│   └── 📄 question_bank.json          # Excel interview questions (10 scenarios)
-├── 🧬 fine_tuned_excel_interviewer/   # Fine-tuned model files
-└── 📝 SAMPLE_INTERVIEW_TRANSCRIPTS.md # Example interview sessions
+├──  app.py                          # Main Streamlit application
+├──  model.py                        # Dual model management system
+├──  evaluation.py                   # Question loading and evaluation logic
+├──  adaptive_interviewer.py         # Intelligent interviewer personality
+├──   config.py                      # Configuration settings
+├──  requirements.txt                # Python dependencies
+├──  README.md                       # This file
+├──  .gitignore                      # Git ignore rules
+├──  data/
+│   └──  question_bank.json          # Excel interview questions (10 scenarios)
+├──  fine_tuned_excel_interviewer/   # Fine-tuned model files
+└──  SAMPLE_INTERVIEW_TRANSCRIPTS.md # Example interview sessions
 ```
 
 ## 🧠 **AI Architecture**
